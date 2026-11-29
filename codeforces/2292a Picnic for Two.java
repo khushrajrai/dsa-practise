@@ -60,41 +60,32 @@
 // . Both berries appear on slices 0
 //  and 2
 // .
-import java.util.Scanner;
+ import java.util.Scanner;
 
 public class Main {
-
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int t = sc.nextInt();
-
-        while (t-- > 0) {
-            int l = sc.nextInt();
-            int a = sc.nextInt();
-            int b = sc.nextInt();
-
-            int x = l;
-            int y = a;
-
-            while (y != 0) {
-                int temp = y;
-                y = x % y;
-                x = temp;
-            }
-
-            int z = x;
-            x = z;
-            y = b;
-
-            while (y != 0) {
-                int temp = y;
-                y = x % y;
-                x = temp;
-            }
-
-            System.out.println(l / x);
+        int t=sc.nextInt();
+        while (t-->0) {
+            long l=sc.nextLong();
+            long a=sc.nextLong();
+            long b=sc.nextLong();
+            
+            long x=gcd(l, a);
+            long y=gcd(l, b);
+            long ans=l/((x/gcd(x, y))*y);
+            
+            System.out.println(ans);
         }
-
         sc.close();
+    }
+
+    public static long gcd(long a, long b) {
+        while (b!=0) {
+            long r=a%b;
+            a=b;
+            b=r;
+        }
+        return a;
     }
 }
